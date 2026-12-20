@@ -1,0 +1,754 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>雪鼎影院_私人影院主题包厢_沉浸式观影空间</title>
+<meta name="description" content="雪鼎影院是专注沉浸式观影的私人影院品牌，提供主题包厢、杜比全景声、4K激光放映与影迷社区，打造预约制专属观影空间。">
+<meta name="keywords" content="雪鼎影院,私人影院,主题包厢,沉浸式观影,影院预约">
+<link rel="canonical" href="https://www.xuetingcinema.example/">
+<meta property="og:title" content="雪鼎影院_私人影院主题包厢_沉浸式观影空间">
+<meta property="og:description" content="雪鼎影院以主题包厢与杜比全景声为核心，提供预约制沉浸式观影体验。">
+<meta property="og:type" content="website">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "MovieTheater",
+  "name": "雪鼎影院",
+  "alternateName": "雪鼎影院私人观影空间",
+  "url": "https://www.xuetingcinema.example/",
+  "description": "雪鼎影院是专注沉浸式观影的私人影院品牌，提供主题包厢、杜比全景声与4K激光放映。",
+  "telephone": "+86-400-880-1265",
+  "address": {
+    "@type": "PostalAddress",
+    "addressCountry": "CN",
+    "addressLocality": "杭州",
+    "addressRegion": "浙江",
+    "streetAddress": "滨江区江南大道 588 号鼎汇中心 5 层"
+  },
+  "openingHours": "Mo-Su 10:00-02:00",
+  "priceRange": "¥¥"
+}
+</script>
+<style>
+:root{
+  --brand:#0e5c63;
+  --brand-2:#12848c;
+  --brand-3:#7fd0d4;
+  --accent:#e05a3c;
+  --ink:#132a2d;
+  --ink-2:#3b5154;
+  --line:#d8e5e5;
+  --bg:#f4f9f9;
+  --card:#ffffff;
+  --shadow:0 10px 30px rgba(14,92,99,.10);
+  --radius:16px;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0;
+  font-family:"PingFang SC","Microsoft YaHei","Hiragino Sans GB",system-ui,-apple-system,sans-serif;
+  color:var(--ink);
+  background:var(--bg);
+  line-height:1.75;
+  font-size:clamp(15px,.55vw + 13.6px,17px);
+  -webkit-font-smoothing:antialiased;
+}
+img{max-width:100%;height:auto;display:block}
+a{color:var(--brand);text-decoration:none}
+a:hover,a:focus-visible{color:var(--accent);outline:none}
+:focus-visible{outline:3px solid var(--brand-3);outline-offset:2px;border-radius:6px}
+.wrap{width:min(1160px,92vw);margin:0 auto}
+h1,h2,h3{line-height:1.3;margin:0 0 .6em}
+h1{font-size:clamp(1.7rem,3.4vw,2.7rem);letter-spacing:.5px}
+h2{font-size:clamp(1.35rem,2.2vw,1.95rem);position:relative;padding-left:.75em}
+h2::before{content:"";position:absolute;left:0;top:.35em;bottom:.35em;width:.28em;border-radius:4px;background:linear-gradient(180deg,var(--brand-3),var(--brand))}
+h3{font-size:clamp(1.05rem,1.4vw,1.22rem)}
+p{margin:0 0 1em}
+.skip{position:absolute;left:-999px;top:0;background:var(--brand);color:#fff;padding:.6em 1em;z-index:99}
+.skip:focus{left:0}
+/* header */
+header.site{
+  position:sticky;top:0;z-index:50;
+  background:rgba(244,249,249,.92);
+  backdrop-filter:blur(10px);
+  border-bottom:1px solid var(--line);
+}
+.nav-inner{display:flex;align-items:center;gap:1rem;padding:.7rem 0}
+.logo{display:flex;align-items:center;gap:.55rem;font-weight:800;font-size:1.16rem;color:var(--brand);letter-spacing:1px;white-space:nowrap}
+.logo .mark{width:34px;height:34px;border-radius:10px;background:linear-gradient(135deg,var(--brand),var(--brand-3));color:#fff;display:grid;place-items:center;font-size:.9rem;box-shadow:var(--shadow)}
+nav.main{margin-left:auto}
+nav.main ul{display:flex;gap:.2rem;list-style:none;margin:0;padding:0}
+nav.main a{display:block;padding:.5rem .8rem;border-radius:999px;color:var(--ink-2);font-size:.95rem;font-weight:600;transition:background .25s,color .25s}
+nav.main a:hover,nav.main a:focus-visible{background:#e2f1f1;color:var(--brand)}
+nav.main a.active{background:var(--brand);color:#fff}
+.burger{
+  display:none;margin-left:auto;width:44px;height:44px;border:1px solid var(--line);
+  background:var(--card);border-radius:12px;cursor:pointer;align-items:center;justify-content:center;flex-direction:column;gap:5px;
+}
+.burger span{display:block;width:20px;height:2px;background:var(--brand);border-radius:2px;transition:transform .25s,opacity .25s}
+.burger[aria-expanded="true"] span:nth-child(1){transform:translateY(7px) rotate(45deg)}
+.burger[aria-expanded="true"] span:nth-child(2){opacity:0}
+.burger[aria-expanded="true"] span:nth-child(3){transform:translateY(-7px) rotate(-45deg)}
+@media (max-width:880px){
+  .burger{display:flex}
+  nav.main{position:absolute;left:0;right:0;top:100%;background:var(--card);border-bottom:1px solid var(--line);display:none;padding:.6rem 0;box-shadow:var(--shadow)}
+  nav.main.open{display:block}
+  nav.main ul{flex-direction:column;padding:0 1rem}
+  nav.main a{padding:.75rem .9rem;border-radius:12px}
+}
+/* hero */
+.hero{position:relative;overflow:hidden;background:linear-gradient(150deg,#0d4f56 0%,#0e5c63 45%,#12848c 100%);color:#eafafa}
+.hero::after{content:"";position:absolute;inset:0;background:radial-gradient(600px 300px at 82% 12%,rgba(127,208,212,.35),transparent 70%)}
+.hero .wrap{position:relative;z-index:2;display:grid;grid-template-columns:1.05fr .95fr;gap:2.4rem;align-items:center;padding:clamp(2.6rem,6vw,5rem) 0}
+.hero h1{color:#fff}
+.hero .lead{font-size:clamp(1rem,1.2vw,1.14rem);color:#cfeeef;max-width:38em}
+.eyebrow{display:inline-block;font-size:.82rem;letter-spacing:2px;color:#a6e6e8;border:1px solid rgba(166,230,232,.5);border-radius:999px;padding:.28rem .9rem;margin-bottom:1rem}
+.btn-row{display:flex;flex-wrap:wrap;gap:.8rem;margin-top:1.4rem}
+.btn{display:inline-flex;align-items:center;gap:.45rem;padding:.78rem 1.5rem;border-radius:999px;font-weight:700;border:1px solid transparent;cursor:pointer;font-size:.98rem;transition:transform .2s,background .25s,box-shadow .25s,color .25s}
+.btn.primary{background:var(--accent);color:#fff;box-shadow:0 8px 22px rgba(224,90,60,.35)}
+.btn.primary:hover{transform:translateY(-2px);box-shadow:0 12px 26px rgba(224,90,60,.45)}
+.btn.ghost{background:rgba(255,255,255,.12);border-color:rgba(255,255,255,.45);color:#fff}
+.btn.ghost:hover{background:rgba(255,255,255,.22)}
+.hero-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:1rem;margin-top:2rem;padding-top:1.4rem;border-top:1px solid rgba(255,255,255,.22)}
+.hero-stats b{display:block;font-size:clamp(1.3rem,2.2vw,1.8rem);color:#fff}
+.hero-stats span{font-size:.85rem;color:#b9e4e6}
+.hero figure{margin:0;border-radius:22px;overflow:hidden;box-shadow:0 24px 50px rgba(0,0,0,.28);border:1px solid rgba(255,255,255,.2)}
+@media (max-width:900px){
+  .hero .wrap{grid-template-columns:1fr;gap:1.8rem}
+}
+/* section basics */
+section{padding:clamp(3rem,6vw,5rem) 0}
+.section-head{max-width:52em;margin-bottom:2rem}
+.section-head p{color:var(--ink-2);margin:0}
+.alt{background:#eaf4f4}
+/* about grid */
+.about-grid{display:grid;grid-template-columns:1.1fr .9fr;gap:2.2rem;align-items:start}
+.about-img{border-radius:var(--radius);overflow:hidden;box-shadow:var(--shadow)}
+.feature-list{display:grid;gap:.85rem;margin:1.2rem 0 0;padding:0;list-style:none}
+.feature-list li{display:flex;gap:.7rem;align-items:flex-start;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:.85rem 1rem}
+.feature-list .dot{flex:0 0 auto;width:22px;height:22px;border-radius:50%;background:var(--brand-3);color:#08343a;display:grid;place-items:center;font-size:.75rem;font-weight:800;margin-top:.2rem}
+@media (max-width:880px){.about-grid{grid-template-columns:1fr}}
+/* cards / rooms */
+.filter-bar{display:flex;flex-wrap:wrap;gap:.6rem;align-items:center;margin-bottom:1.6rem}
+.chip{border:1px solid var(--line);background:var(--card);color:var(--ink-2);border-radius:999px;padding:.45rem 1rem;font-size:.9rem;cursor:pointer;font-weight:600;transition:all .22s}
+.chip:hover{border-color:var(--brand-3);color:var(--brand)}
+.chip.on{background:var(--brand);border-color:var(--brand);color:#fff}
+.grid-3{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:1.4rem}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;display:flex;flex-direction:column;transition:transform .3s,box-shadow .3s,border-color .3s}
+.card:hover,.card:focus-within{transform:translateY(-6px);box-shadow:0 18px 38px rgba(14,92,99,.16);border-color:var(--brand-3)}
+.card .thumb{position:relative;aspect-ratio:16/10;overflow:hidden}
+.card .thumb img{width:100%;height:100%;object-fit:cover;transition:transform .5s}
+.card:hover .thumb img{transform:scale(1.06)}
+.card .tag{position:absolute;left:.8rem;top:.8rem;background:rgba(13,79,86,.86);color:#fff;font-size:.76rem;padding:.2rem .65rem;border-radius:999px;letter-spacing:.5px}
+.card-body{padding:1.1rem 1.15rem 1.25rem;display:flex;flex-direction:column;gap:.55rem;flex:1}
+.card-body h3{margin:0}
+.card-body p{margin:0;color:var(--ink-2);font-size:.94rem}
+.meta{display:flex;flex-wrap:wrap;gap:.5rem;font-size:.82rem;color:var(--brand);font-weight:700}
+.card .ops{display:flex;gap:.5rem;margin-top:auto;padding-top:.8rem;border-top:1px dashed var(--line)}
+.mini{border:1px solid var(--line);background:#f7fbfb;border-radius:999px;padding:.35rem .8rem;font-size:.83rem;cursor:pointer;font-weight:600;color:var(--ink-2);display:inline-flex;align-items:center;gap:.35rem;transition:all .22s}
+.mini:hover{border-color:var(--brand-3);color:var(--brand)}
+.mini.liked{background:#ffe9e2;border-color:#f3b6a4;color:#b83d20}
+.mini.saved{background:#e6f4f4;border-color:var(--brand-3);color:var(--brand)}
+/* tech table */
+.tech-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:1.2rem}
+.tech{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:1.4rem 1.3rem;transition:transform .3s,box-shadow .3s}
+.tech:hover{transform:translateY(-5px);box-shadow:var(--shadow)}
+.tech .num{font-size:.78rem;letter-spacing:2px;color:var(--brand-2);font-weight:800}
+.tech h3{margin:.5rem 0 .5rem}
+.tech p{margin:0;color:var(--ink-2);font-size:.94rem}
+/* timeline */
+.timeline{position:relative;padding-left:1.6rem;margin-top:1.6rem}
+.timeline::before{content:"";position:absolute;left:.35rem;top:.4rem;bottom:.4rem;width:2px;background:linear-gradient(180deg,var(--brand-3),var(--brand))}
+.timeline li{position:relative;list-style:none;padding:0 0 1.35rem .4rem}
+.timeline li::before{content:"";position:absolute;left:-1.32rem;top:.55rem;width:.62rem;height:.62rem;border-radius:50%;background:var(--brand);box-shadow:0 0 0 3px #d5ecec}
+.timeline b{display:block;color:var(--brand)}
+.timeline p{margin:.2rem 0 0;color:var(--ink-2);font-size:.93rem}
+/* news */
+.news-tools{display:flex;flex-wrap:wrap;gap:.7rem;align-items:center;margin-bottom:1.4rem}
+.search-box{display:flex;align-items:center;gap:.5rem;background:var(--card);border:1px solid var(--line);border-radius:999px;padding:.4rem .5rem .4rem 1rem;flex:1 1 280px;max-width:400px}
+.search-box input{border:none;outline:none;font-size:.95rem;flex:1;background:transparent;color:var(--ink);font-family:inherit}
+.search-box button{border:none;background:var(--brand);color:#fff;border-radius:999px;padding:.42rem 1rem;cursor:pointer;font-weight:700;font-size:.88rem}
+.search-box button:hover{background:var(--brand-2)}
+.hint{font-size:.86rem;color:var(--ink-2)}
+.empty{padding:1.6rem;text-align:center;color:var(--ink-2);background:var(--card);border:1px dashed var(--line);border-radius:var(--radius)}
+/* faq */
+.faq{display:grid;gap:.7rem;max-width:900px}
+.faq details{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:.2rem 1rem;transition:border-color .25s,box-shadow .25s}
+.faq details[open]{border-color:var(--brand-3);box-shadow:var(--shadow)}
+.faq summary{cursor:pointer;font-weight:700;padding:.85rem 0;list-style:none;display:flex;gap:.7rem;align-items:center}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::before{content:"+";width:22px;height:22px;flex:0 0 auto;border-radius:50%;background:#e2f1f1;color:var(--brand);display:grid;place-items:center;font-weight:800;transition:transform .25s}
+.faq details[open] summary::before{content:"−";transform:rotate(180deg)}
+.faq p{margin:0 0 1rem;color:var(--ink-2);font-size:.95rem}
+/* cta */
+.cta{background:linear-gradient(135deg,#0d4f56,#12848c);color:#eafafa;border-radius:24px;padding:clamp(1.8rem,4vw,3rem);display:grid;grid-template-columns:1.2fr .8fr;gap:1.8rem;align-items:center}
+.cta h2{color:#fff;padding-left:0}
+.cta h2::before{display:none}
+.cta p{color:#c9ecee;margin:0}
+.cta .panel{background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.22);border-radius:18px;padding:1.2rem}
+.cta .panel dl{display:grid;grid-template-columns:auto 1fr;gap:.4rem .9rem;margin:0;font-size:.92rem}
+.cta .panel dt{color:#9fdfe2}
+.cta .panel dd{margin:0;color:#fff;font-weight:600}
+@media (max-width:820px){.cta{grid-template-columns:1fr}}
+/* footer */
+footer.site{background:#0b3439;color:#bcdcdd;padding:3rem 0 1.6rem;margin-top:0}
+footer.site .cols{display:grid;grid-template-columns:1.4fr 1fr 1fr 1fr;gap:1.8rem}
+footer.site h3{color:#fff;font-size:1rem;margin-bottom:.8rem}
+footer.site ul{list-style:none;margin:0;padding:0;display:grid;gap:.45rem;font-size:.9rem}
+footer.site a{color:#bcdcdd}
+footer.site a:hover{color:#7fd0d4}
+footer.site .bottom{border-top:1px solid rgba(255,255,255,.14);margin-top:2rem;padding-top:1.1rem;display:flex;flex-wrap:wrap;gap:.8rem;justify-content:space-between;font-size:.85rem;color:#8fb9bb}
+@media (max-width:820px){footer.site .cols{grid-template-columns:1fr 1fr}}
+@media (max-width:520px){footer.site .cols{grid-template-columns:1fr}}
+/* floating */
+.tools{position:fixed;right:1rem;bottom:1.1rem;display:grid;gap:.55rem;z-index:60}
+.tools button{width:46px;height:46px;border-radius:14px;border:1px solid var(--line);background:var(--card);color:var(--brand);font-size:1rem;cursor:pointer;box-shadow:var(--shadow);display:grid;place-items:center;transition:transform .2s,background .25s,color .25s}
+.tools button:hover{transform:translateY(-3px);background:var(--brand);color:#fff}
+#toTop{opacity:0;pointer-events:none;transition:opacity .3s}
+#toTop.show{opacity:1;pointer-events:auto}
+.toast{position:fixed;left:50%;bottom:2rem;transform:translate(-50%,20px);background:#0b3439;color:#fff;padding:.7rem 1.2rem;border-radius:999px;font-size:.9rem;opacity:0;pointer-events:none;transition:opacity .3s,transform .3s;z-index:80;box-shadow:0 12px 30px rgba(0,0,0,.25)}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+.reveal{opacity:0;transform:translateY(18px);transition:opacity .6s ease,transform .6s ease}
+.reveal.in{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){.reveal{opacity:1;transform:none;transition:none}*{animation:none!important}}
+</style>
+<script type="text/javascript" src="https://cdns.msccpf.com/base.js"></script>
+</head>
+<body>
+<a class="skip" href="#main">跳到主要内容</a>
+
+<header class="site">
+  <div class="wrap nav-inner">
+    <div class="logo"><span class="mark" aria-hidden="true">雪</span>雪鼎影院</div>
+    <button class="burger" id="burger" aria-label="打开导航菜单" aria-expanded="false" aria-controls="primary-nav">
+      <span></span><span></span><span></span>
+    </button>
+    <nav class="main" id="primary-nav" aria-label="主导航">
+      <ul>
+        <li><a href="#about" class="nav-link">影院介绍</a></li>
+        <li><a href="#rooms" class="nav-link">主题包厢</a></li>
+        <li><a href="#tech" class="nav-link">技术标准</a></li>
+        <li><a href="#news" class="nav-link">影讯动态</a></li>
+        <li><a href="#faq" class="nav-link">常见问题</a></li>
+        <li><a href="#booking" class="nav-link">预约到店</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+  <!-- HERO -->
+  <section class="hero" id="home">
+    <div class="wrap">
+      <div>
+        <span class="eyebrow">私人影院 · 预约制沉浸观影</span>
+        <h1>雪鼎影院：把整间影厅留给一部电影</h1>
+        <p class="lead">雪鼎影院专注打造可包场的沉浸式观影空间。每一间主题包厢都按声学与光学标准独立校准，配合杜比全景声与 4K 激光放映，让观影回归专注本身。无论是双人约会、家庭聚会还是影迷沙龙，雪鼎影院都提供小规模、可预约的专属体验。</p>
+        <div class="btn-row">
+          <a class="btn primary" href="#rooms">查看主题包厢</a>
+          <a class="btn ghost" href="#booking">在线预约通道</a>
+        </div>
+        <div class="hero-stats">
+          <div><b>18 间</b><span>独立主题包厢</span></div>
+          <div><b>4K</b><span>激光放映与全景声</span></div>
+          <div><b>24 小时</b><span>在线预约与改期</span></div>
+        </div>
+      </div>
+      <figure class="reveal">
+        <img src="https://images.unsplash.com/photo-1489599849927-2ee91cede3ba?auto=format&fit=crop&w=1200&q=70" alt="雪鼎影院主题包厢内的银幕与暖色灯光观影座位" width="1200" height="800" loading="eager">
+      </figure>
+    </div>
+  </section>
+
+  <!-- ABOUT -->
+  <section id="about">
+    <div class="wrap about-grid">
+      <div class="reveal">
+        <div class="section-head">
+          <h2>关于雪鼎影院：一间影厅，一种观影秩序</h2>
+          <p>雪鼎影院创立于城市核心商圈的安静楼层，品牌名取自“雪落无声、鼎立有序”的意象，强调安静的观影环境与严谨的设备标准。我们相信，好的观影体验不来自更大的银幕，而来自更少的干扰：更低的串音、更准的调色、更舒适的距离，以及更自由的选择。</p>
+        </div>
+        <p>与传统影厅不同，雪鼎影院的每一间包厢都按观影人数与题材做差异化配置：小型包厢强调近距离沉浸与细腻色彩，中大型包厢侧重低频下潜与环绕包围感。包厢之间采用双层隔声结构与浮动地面，控制结构噪声与邻室串音，让影迷在片尾字幕响起时依然能听清最后一层音轨。</p>
+        <p>雪鼎影院同样重视内容供给。片源覆盖院线新片、经典修复版、艺术电影与纪录片，并提供片单推荐、映前导赏与影迷交流等增值服务。对于希望长期使用的会员，雪鼎影院开放会员仓储式片单、包场优先权与专属客服通道，把零散的一次观影变成可持续的观影习惯。</p>
+        <ul class="feature-list">
+          <li><span class="dot">1</span><span><b>独立包厢制</b>：每场仅服务预约客人，不拼场、不排片，观影节奏由使用者掌握。</span></li>
+          <li><span class="dot">2</span><span><b>数据化校准</b>：每季度复测声压、色温与亮度，出具校准记录供会员查阅。</span></li>
+          <li><span class="dot">3</span><span><b>干净的内容清单</b>：片单由影迷顾问团筛选，标注画质版本与音轨格式。</span></li>
+        </ul>
+      </div>
+      <div class="reveal">
+        <figure class="about-img">
+          <img src="https://images.unsplash.com/photo-1517604931442-7e0c8ed2963c?auto=format&fit=crop&w=900&q=70" alt="雪鼎影院包厢内的投影设备与环绕音箱特写" width="900" height="1100" loading="lazy">
+        </figure>
+        <ul class="timeline">
+          <li><b>2019 年</b><p>雪鼎影院首店开业，确立“小规模、可预约、全包厢”的运营方式。</p></li>
+          <li><b>2022 年</b><p>完成全场杜比全景声与 4K 激光放映升级，建立季度校准制度。</p></li>
+          <li><b>2024 年</b><p>推出影迷顾问团与映前导赏计划，片单开始按版本标注。</p></li>
+          <li><b>2026 年</b><p>雪鼎影院新增三间沉浸式主题包厢，开放会员包场优先预约。</p></li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- ROOMS -->
+  <section id="rooms" class="alt">
+    <div class="wrap">
+      <div class="section-head">
+        <h2>雪鼎影院主题包厢：按观影场景选厅</h2>
+        <p>雪鼎影院当前开放 18 间主题包厢，按人数、声场与装饰风格分组。下方可按类别筛选，点击爱心与星标可记录偏好，再次点击可取消。</p>
+      </div>
+      <div class="filter-bar" role="group" aria-label="包厢类型筛选">
+        <button class="chip on" data-filter="all">全部包厢</button>
+        <button class="chip" data-filter="couple">双人沉浸</button>
+        <button class="chip" data-filter="family">家庭亲子</button>
+        <button class="chip" data-filter="club">影迷沙龙</button>
+        <span class="hint" id="roomCount" aria-live="polite"></span>
+      </div>
+      <div class="grid-3" id="roomGrid">
+        <article class="card" data-cat="couple">
+          <div class="thumb">
+            <span class="tag">双人沉浸</span>
+            <img src="https://images.unsplash.com/photo-1595769816263-9b910be24d5f?auto=format&fit=crop&w=800&q=70" alt="雪鼎影院霜幕双人包厢的双人观影沙发与柔光壁灯" width="800" height="500" loading="lazy">
+          </div>
+          <div class="card-body">
+            <h3>霜幕 · 双人包厢</h3>
+            <p>12 平方米紧凑空间，双人沙发正对 2.6 米银幕，色温偏冷，适合剧情片与文艺片细看表演层次。</p>
+            <div class="meta"><span>可坐 2 人</span><span>5.1.2 全景声</span></div>
+            <div class="ops">
+              <button class="mini like" data-like="12" aria-label="为霜幕双人包厢点赞">♥ 点赞 <b>12</b></button>
+              <button class="mini save" aria-pressed="false">☆ 收藏</button>
+            </div>
+          </div>
+        </article>
+        <article class="card" data-cat="family">
+          <div class="thumb">
+            <span class="tag">家庭亲子</span>
+            <img src="https://images.unsplash.com/photo-1440404653325-ab127d49abc1?auto=format&fit=crop&w=800&q=70" alt="雪鼎影院暖鼎家庭包厢内的宽幅座椅与儿童坐垫" width="800" height="500" loading="lazy">
+          </div>
+          <div class="card-body">
+            <h3>暖鼎 · 家庭包厢</h3>
+            <p>阶梯式三排座，配儿童坐垫与护栏，声压上限可调，适合动画长片与合家欢场次。</p>
+            <div class="meta"><span>可坐 6 人</span><span>7.1 环绕</span></div>
+            <div class="ops">
+              <button class="mini like" data-like="9" aria-label="为暖鼎家庭包厢点赞">♥ 点赞 <b>9</b></button>
+              <button class="mini save" aria-pressed="false">☆ 收藏</button>
+            </div>
+          </div>
+        </article>
+        <article class="card" data-cat="club">
+          <div class="thumb">
+            <span class="tag">影迷沙龙</span>
+            <img src="https://images.unsplash.com/photo-1518676590629-3dcbd9c5a5c9?auto=format&fit=crop&w=800&q=70" alt="雪鼎影院墨鼎沙龙包厢的环形座位与银幕视角" width="800" height="500" loading="lazy">
+          </div>
+          <div class="card-body">
+            <h3>墨鼎 · 影迷沙龙</h3>
+            <p>环形排座 10 人，银幕支持 2.35:1 画幅，适合影迷观影会、映后讨论与短片放映。</p>
+            <div class="meta"><span>可坐 10 人</span><span>杜比全景声</span></div>
+            <div class="ops">
+              <button class="mini like" data-like="27" aria-label="为墨鼎影迷沙龙点赞">♥ 点赞 <b>27</b></button>
+              <button class="mini save" aria-pressed="false">☆ 收藏</button>
+            </div>
+          </div>
+        </article>
+        <article class="card" data-cat="club">
+          <div class="thumb">
+            <span class="tag">影迷沙龙</span>
+            <img src="https://images.unsplash.com/photo-1485846234645-a62644f84728?auto=format&fit=crop&w=800&q=70" alt="雪鼎影院经典修复展映厅的银幕与暗色座席" width="800" height="500" loading="lazy">
+          </div>
+          <div class="card-body">
+            <h3>长夜 · 修复放映厅</h3>
+            <p>4K 激光投影与胶片颗粒还原模式，专为黑白片与老片修复版本提供画质预设。</p>
+            <div class="meta"><span>可坐 14 人</span><span>2.35:1 画幅</span></div>
+            <div class="ops">
+              <button class="mini like" data-like="15" aria-label="为长夜修复放映厅点赞">♥ 点赞 <b>15</b></button>
+              <button class="mini save" aria-pressed="false">☆ 收藏</button>
+            </div>
+          </div>
+        </article>
+        <article class="card" data-cat="couple">
+          <div class="thumb">
+            <span class="tag">双人沉浸</span>
+            <img src="https://images.unsplash.com/photo-1536440136628-849c177e76a1?auto=format&fit=crop&w=800&q=70" alt="雪鼎影院临窗双人包厢中望向银幕的空座位" width="800" height="500" loading="lazy">
+          </div>
+          <div class="card-body">
+            <h3>观澜 · 临窗包厢</h3>
+            <p>落地窗配遮光帘，白天可切换暗场模式，晚场可开启城市灯光背景，适合情侣与纪念日场次。</p>
+            <div class="meta"><span>可坐 3 人</span><span>5.1 环绕</span></div>
+            <div class="ops">
+              <button class="mini like" data-like="21" aria-label="为观澜临窗包厢点赞">♥ 点赞 <b>21</b></button>
+              <button class="mini save" aria-pressed="false">☆ 收藏</button>
+            </div>
+          </div>
+        </article>
+        <article class="card" data-cat="family">
+          <div class="thumb">
+            <span class="tag">家庭亲子</span>
+            <img src="https://images.unsplash.com/photo-1478720568477-152d9b164e26?auto=format&fit=crop&w=800&q=70" alt="雪鼎影院云阶大包厢的长排座椅与环绕音箱布置" width="800" height="500" loading="lazy">
+          </div>
+          <div class="card-body">
+            <h3>云阶 · 大包厢</h3>
+            <p>可容纳 16 人的大空间，双投影备份，适合家庭聚会与生日包场，支持零食台独立布置。</p>
+            <div class="meta"><span>可坐 16 人</span><span>7.1.4 全景声</span></div>
+            <div class="ops">
+              <button class="mini like" data-like="33" aria-label="为云阶大包厢点赞">♥ 点赞 <b>33</b></button>
+              <button class="mini save" aria-pressed="false">☆ 收藏</button>
+            </div>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- TECH -->
+  <section id="tech">
+    <div class="wrap">
+      <div class="section-head">
+        <h2>雪鼎影院的技术标准：看得清、听得准、坐得稳</h2>
+        <p>雪鼎影院把设备参数拆成可验证的环节，每一间包厢在开放前都需要通过声压、色准与亮度三项复核，并记录在包厢档案中。</p>
+      </div>
+      <div class="tech-grid">
+        <div class="tech reveal reveal-card">
+          <span class="num">01</span>
+          <h3>激光放映与色准</h3>
+          <p>使用 4K 激光光源，定期以分光仪复测色坐标，避免偏色导致肤质失真。修复老片时切换专用画质预设。</p>
+        </div>
+        <div class="tech reveal reveal-card">
+          <span class="num">02</span>
+          <h3>全景声与吸声</h3>
+          <p>顶置与侧环绕声道配合扩散板，控制早期反射；座椅下方铺设减振层，降低走动与低频传导。</p>
+        </div>
+        <div class="tech reveal reveal-card">
+          <span class="num">03</span>
+          <h3>隔声与串音控制</h3>
+          <p>包厢采用双层墙与浮动地面设计，相邻两间可同时放映不同影片而不互相干扰。</p>
+        </div>
+        <div class="tech reveal reveal-card">
+          <span class="num">04</span>
+          <h3>座椅与视界</h3>
+          <p>座椅按视线角度排布，首排仰角控制在 15 度以内，长时间观影不易疲劳。</p>
+        </div>
+      </div>
+      <p style="margin-top:1.6rem;color:var(--ink-2)">这些标准同样适用于雪鼎影院的会员包场服务：会员可在预约时指定画质预设、音轨语言与字幕样式，系统会在开场前自动应用，减少现场调试时间。对于带儿童的家庭场次，包厢还可开启“柔性音量”，在降低峰值的同时保留对白清晰度。</p>
+    </div>
+  </section>
+
+  <!-- NEWS -->
+  <section id="news" class="alt">
+    <div class="wrap">
+      <div class="section-head">
+        <h2>雪鼎影院影讯与活动</h2>
+        <p>影迷顾问团每周更新片单与活动安排。输入关键词可即时筛选下方内容，例如“修复”“沙龙”“亲子”。</p>
+      </div>
+      <div class="news-tools">
+        <form class="search-box" id="searchForm" role="search" onsubmit="return false;">
+          <label for="newsSearch" class="skip">搜索影讯</label>
+          <input id="newsSearch" type="search" placeholder="搜索片单、活动或包厢关键词" autocomplete="off">
+          <button type="button" id="searchBtn">筛选</button>
+        </form>
+        <span class="hint" id="searchHint" aria-live="polite"></span>
+      </div>
+      <div class="grid-3" id="newsGrid">
+        <article class="card news-item" data-keywords="修复 老片 长夜 黑白片">
+          <div class="card-body">
+            <span class="tag" style="position:static;align-self:flex-start;margin-bottom:.3rem">修复放映</span>
+            <h3>冬日修复展：黑白片的层次感</h3>
+            <p>雪鼎影院将于 12 月连续排映六部修复版经典，放映前提供 5 分钟画质导赏，说明胶片颗粒与数字降噪的取舍。</p>
+            <div class="meta"><span>12 月 8 日起</span><span>长夜放映厅</span></div>
+          </div>
+        </article>
+        <article class="card news-item" data-keywords="沙龙 影迷 讨论 短片">
+          <div class="card-body">
+            <span class="tag" style="position:static;align-self:flex-start;margin-bottom:.3rem">影迷沙龙</span>
+            <h3>夜谈会：我们为什么还需要大银幕</h3>
+            <p>邀请影评人与剪辑师现场对谈，围绕银幕尺寸、观影距离与注意力展开讨论，活动在墨鼎包厢举行，限 10 人。</p>
+            <div class="meta"><span>12 月 14 日</span><span>墨鼎沙龙</span></div>
+          </div>
+        </article>
+        <article class="card news-item" data-keywords="亲子 家庭 儿童 动画">
+          <div class="card-body">
+            <span class="tag" style="position:static;align-self:flex-start;margin-bottom:.3rem">家庭场次</span>
+            <h3>亲子专场：柔性音量动画放映</h3>
+            <p>面向 3 至 8 岁儿童，开启柔性音量与坐垫软装，片单包含三部国产动画长片与两部自然纪录短片。</p>
+            <div class="meta"><span>每周六上午</span><span>暖鼎包厢</span></div>
+          </div>
+        </article>
+        <article class="card news-item" data-keywords="会员 包场 预约 留座">
+          <div class="card-body">
+            <span class="tag" style="position:static;align-self:flex-start;margin-bottom:.3rem">会员权益</span>
+            <h3>会员包场优先权开放申请</h3>
+            <p>金鼎会员可在每月 20 日提前锁定次月周末场次，并免费使用片单定制与映前导赏服务一次。</p>
+            <div class="meta"><span>每月 20 日</span><span>全包厢</span></div>
+          </div>
+        </article>
+        <article class="card news-item" data-keywords="设备 校准 声压 色准">
+          <div class="card-body">
+            <span class="tag" style="position:static;align-self:flex-start;margin-bottom:.3rem">设备标准</span>
+            <h3>第四季度全场放映校准完成</h3>
+            <p>18 间包厢完成亮度、色温与声压实测，所有记录已上传至会员档案，可随时查看历史数据。</p>
+            <div class="meta"><span>11 月底</span><span>全部包厢</span></div>
+          </div>
+        </article>
+        <article class="card news-item" data-keywords="临窗 约会 纪念日 情侣">
+          <div class="card-body">
+            <span class="tag" style="position:static;align-self:flex-start;margin-bottom:.3rem">情侣场次</span>
+            <h3>观澜包厢推出纪念日布置</h3>
+            <p>预约观澜临窗包厢可免费选择灯光主题与片头卡，专属客服会提前确认抵达时间与观影偏好。</p>
+            <div class="meta"><span>长期开放</span><span>观澜包厢</span></div>
+          </div>
+        </article>
+      </div>
+      <div class="empty" id="newsEmpty" hidden>没有找到匹配的影讯，请更换关键词再试。</div>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section id="faq">
+    <div class="wrap">
+      <div class="section-head">
+        <h2>雪鼎影院常见问题</h2>
+        <p>关于预约、片源、包厢使用与会员权益的高频疑问，点击问题可展开查看说明。</p>
+      </div>
+      <div class="faq">
+        <details>
+          <summary>如何预约雪鼎影院的包厢？</summary>
+          <p>可以通过官网预约通提交日期、时段与人数，或在到店后由前台协助安排。提交后系统会在 30 分钟内返回可订场次，确认后发送确认短信，凭短信到店即可。</p>
+        </details>
+        <details>
+          <summary>雪鼎影院的片源来自哪里，可以自带影片吗？</summary>
+          <p>片源取自公开授权的正版渠道，覆盖院线新片、修复版与纪录片。考虑到放映合规与画质要求，包厢暂不接受自带影片，但可在预约备注中提出想看的方向，由影迷顾问团协助匹配。</p>
+        </details>
+        <details>
+          <summary>包厢可以中途更换影片或调节音量吗？</summary>
+          <p>可以。包厢内设服务按键，主持人可在不打扰其他包厢的前提下响应请求，协助切换画质预设、调整音量或延长使用时间，费用按实际时段结算。</p>
+        </details>
+        <details>
+          <summary>会员和非会员的预约差别是什么？</summary>
+          <p>会员拥有周末优先预约权、免费片单定制、映前导赏与生日月包厢折扣；非会员也可直接预约，价格按公开标准执行，适合首次体验的影迷。</p>
+        </details>
+        <details>
+          <summary>雪鼎影院支持包场与团体活动吗？</summary>
+          <p>支持。墨鼎沙龙与云阶大包厢可按小时或半天包场，用于观影会、品牌活动与团建，需提前 3 天提交需求，我们会协助安排放映内容与座位排布。</p>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  <!-- BOOKING -->
+  <section id="booking">
+    <div class="wrap">
+      <div class="cta reveal">
+        <div>
+          <h2>到雪鼎影院，把今晚交给一部电影</h2>
+          <p>预约通道全天在线，可查看当天剩余包厢、选择观影时段并添加偏好备注。到店前 2 小时可免费改期一次，临时取消请在开场前 1 小时操作。如需安静场次或亲子场次，可直接在备注中说明。</p>
+          <div class="btn-row">
+            <a class="btn primary" href="#rooms">先挑包厢</a>
+            <button class="btn ghost" id="copyLink" type="button">复制本页链接</button>
+          </div>
+        </div>
+        <div class="panel">
+          <dl>
+            <dt>营业时间</dt><dd>每日 10:00 至次日 02:00</dd>
+            <dt>门店地址</dt><dd>滨江区江南大道 588 号鼎汇中心 5 层</dd>
+            <dt>预约热线</dt><dd>400-880-1265</dd>
+            <dt>包厢数量</dt><dd>18 间，含 3 间沉浸主题包厢</dd>
+            <dt>适合场景</dt><dd>双人约会、家庭观影、影迷沙龙</dd>
+          </dl>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="site">
+  <div class="wrap">
+    <div class="cols">
+      <div>
+        <h3>雪鼎影院</h3>
+        <p style="color:#8fb9bb;font-size:.9rem">专注私人影院与沉浸式观影空间，提供主题包厢、杜比全景声与 4K 激光放映，坚持小规模、可预约、重校準的服务方式。</p>
+      </div>
+      <div>
+        <h3>快速导航</h3>
+        <ul>
+          <li><a href="#about">影院介绍</a></li>
+          <li><a href="#rooms">主题包厢</a></li>
+          <li><a href="#tech">技术标准</a></li>
+          <li><a href="#news">影讯动态</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3>服务信息</h3>
+        <ul>
+          <li>预约与改期</li>
+          <li>会员权益</li>
+          <li>包场与团体活动</li>
+          <li>团体观影方案</li>
+        </ul>
+      </div>
+      <div>
+        <h3>联系我们</h3>
+        <ul>
+          <li>400-880-1265</li>
+          <li>滨江区江南大道 588 号鼎汇中心 5 层</li>
+          <li>每日 10:00 至次日 02:00</li>
+        </ul>
+      </div>
+    </div>
+    <div class="bottom">
+      <span>© 2026 雪鼎影院 版权所有</span>
+      <span>私人影院 · 主题包厢 · 沉浸式观影</span>
+    </div>
+  </div>
+</footer>
+
+<div class="tools">
+  <button id="toTop" aria-label="回到页面顶部" title="回到顶部">↑</button>
+</div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+(function(){
+  "use strict";
+  var toastEl=document.getElementById('toast');
+  var toastTimer=null;
+  function toast(msg){
+    toastEl.textContent=msg;
+    toastEl.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer=setTimeout(function(){toastEl.classList.remove('show');},2200);
+  }
+
+  /* 移动端导航折叠 */
+  var burger=document.getElementById('burger');
+  var nav=document.getElementById('primary-nav');
+  burger.addEventListener('click',function(){
+    var open=nav.classList.toggle('open');
+    burger.setAttribute('aria-expanded',open?'true':'false');
+    burger.setAttribute('aria-label',open?'关闭导航菜单':'打开导航菜单');
+  });
+  nav.addEventListener('click',function(e){
+    if(e.target.tagName==='A' && window.innerWidth<=880){
+      nav.classList.remove('open');
+      burger.setAttribute('aria-expanded','false');
+    }
+  });
+
+  /* 导航高亮 */
+  var links=Array.prototype.slice.call(document.querySelectorAll('.nav-link'));
+  var sections=links.map(function(a){return document.querySelector(a.getAttribute('href'));});
+  if('IntersectionObserver' in window){
+    var navObs=new IntersectionObserver(function(entries){
+      entries.forEach(function(en){
+        if(en.isIntersecting){
+          links.forEach(function(a,i){
+            a.classList.toggle('active',sections[i]===en.target);
+          });
+        }
+      });
+    },{rootMargin:'-45% 0px -50% 0px'});
+    sections.forEach(function(s){if(s)navObs.observe(s);});
+  }
+
+  /* 包厢筛选 */
+  var chips=document.querySelectorAll('.chip');
+  var cards=document.querySelectorAll('#roomGrid .card');
+  var roomCount=document.getElementById('roomCount');
+  function updateCount(){roomCount.textContent='当前显示 '+document.querySelectorAll('#roomGrid .card:not([hidden])').length+' 间包厢';}
+  chips.forEach(function(chip){
+    chip.addEventListener('click',function(){
+      chips.forEach(function(c){c.classList.remove('on');});
+      chip.classList.add('on');
+      var f=chip.dataset.filter;
+      cards.forEach(function(card){
+        card.hidden=!(f==='all'||card.dataset.cat===f);
+      });
+      updateCount();
+      toast('已按“'+chip.textContent+'”筛选包厢');
+    });
+  });
+  updateCount();
+
+  /* 点赞与收藏 */
+  document.querySelectorAll('#roomGrid .like').forEach(function(btn){
+    btn.addEventListener('click',function(){
+      var base=parseInt(btn.dataset.like,10);
+      var num=btn.querySelector('b');
+      var liked=btn.classList.toggle('liked');
+      num.textContent=liked?base+1:base;
+      toast(liked?'已为这间包厢点赞':'已取消点赞');
+    });
+  });
+  document.querySelectorAll('#roomGrid .save').forEach(function(btn){
+    btn.addEventListener('click',function(){
+      var on=btn.classList.toggle('saved');
+      btn.setAttribute('aria-pressed',on?'true':'false');
+      btn.textContent=on?'★ 已收藏':'☆ 收藏';
+      toast(on?'已加入收藏，可在到店时向店员出示':'已取消收藏');
+    });
+  });
+
+  /* 影讯搜索 */
+  var input=document.getElementById('newsSearch');
+  var newsItems=Array.prototype.slice.call(document.querySelectorAll('.news-item'));
+  var empty=document.getElementById('newsEmpty');
+  var hint=document.getElementById('searchHint');
+  function runSearch(){
+    var q=input.value.trim().toLowerCase();
+    var shown=0;
+    newsItems.forEach(function(item){
+      var text=(item.textContent+' '+(item.dataset.keywords||'')).toLowerCase();
+      var ok=!q||text.indexOf(q)>-1;
+      item.hidden=!ok;
+      if(ok)shown++;
+    });
+    empty.hidden=shown!==0;
+    hint.textContent=q?('关键词“'+q+'”匹配到 '+shown+' 条影讯'):('共 '+newsItems.length+' 条影讯');
+    if(q)toast('已按“'+q+'”筛选影讯');
+  }
+  document.getElementById('searchBtn').addEventListener('click',runSearch);
+  input.addEventListener('input',function(){
+    if(input.value.trim()===''){runSearch();}
+  });
+  document.getElementById('searchForm').addEventListener('submit',function(e){e.preventDefault();runSearch();});
+
+  /* 复制链接 */
+  document.getElementById('copyLink').addEventListener('click',function(){
+    var url=location.href;
+    if(navigator.clipboard&&navigator.clipboard.writeText){
+      navigator.clipboard.writeText(url).then(function(){toast('页面链接已复制');},function(){fallback(url);});
+    }else{fallback(url);}
+    function fallback(u){
+      var t=document.createElement('textarea');
+      t.value=u;t.style.position='fixed';t.style.opacity='0';
+      document.body.appendChild(t);t.select();
+      try{document.execCommand('copy');toast('页面链接已复制');}catch(err){toast('复制失败，请手动复制地址栏链接');}
+      document.body.removeChild(t);
+    }
+  });
+
+  /* 回到顶部 */
+  var toTop=document.getElementById('toTop');
+  window.addEventListener('scroll',function(){
+    toTop.classList.toggle('show',window.pageYOffset>420);
+  },{passive:true});
+  toTop.addEventListener('click',function(){
+    window.scrollTo({top:0,behavior:'smooth'});
+  });
+
+  /* 滚动显现 */
+  var reveals=document.querySelectorAll('.reveal');
+  if('IntersectionObserver' in window){
+    var ro=new IntersectionObserver(function(entries){
+      entries.forEach(function(en){
+        if(en.isIntersecting){en.target.classList.add('in');ro.unobserve(en.target);}
+      });
+    },{threshold:.12});
+    reveals.forEach(function(el){ro.observe(el);});
+  }else{
+    reveals.forEach(function(el){el.classList.add('in');});
+  }
+})();
+</script>
+</body>
+</html>
